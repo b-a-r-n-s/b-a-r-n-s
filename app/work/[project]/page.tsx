@@ -13,7 +13,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ projec
   if (!project) notFound();
 
   return (
-    <main className="min-h-screen px-6 py-6 md:px-10 md:py-8">
+    <main className="secondary-page min-h-screen px-6 py-6 md:px-10 md:py-8">
       <header className="flex items-center justify-between border-b border-[var(--line)] pb-5">
         <Link href="/" className="text-[11px] tracking-[.18em]">BARNABAS ADEJO</Link>
         <Link href="/work" className="mono text-[11px] tracking-[.16em]">ALL WORK ↗</Link>

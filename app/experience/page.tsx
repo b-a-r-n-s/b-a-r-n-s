@@ -34,11 +34,11 @@ const communities = [
 
 export default function Experience() {
   return (
-    <main className="min-h-screen px-6 py-6 md:px-10 md:py-7">
+    <main className="secondary-page min-h-screen px-6 py-6 md:px-10 md:py-7">
       <header className="flex items-center justify-between border-b border-[var(--line)] pb-5 text-[11px] tracking-[.18em]"><Link href="/">BARNABAS ADEJO</Link><Link href="/">HOME ↗</Link></header>
       <section className="mx-auto max-w-[1400px] py-28 md:py-44">
         <p className="mono mb-10 text-[10px] tracking-[.2em] text-[var(--rose)]">03 / EXPERIENCE</p>
-        <h1 className="max-w-6xl text-[13vw] font-medium leading-[.84] tracking-[-.07em] md:text-[8vw]">Work, <span className="serif italic">learning</span> and direction.</h1>
+        <h1 className="max-w-6xl text-[13vw] font-medium leading-[.84] tracking-[-.07em] md:text-[8vw]">Work, <span className="secondary-accent">learning</span> and direction.</h1>
         <section className="mt-24" aria-labelledby="experience-heading">
           <h2 id="experience-heading" className="mb-8 text-4xl tracking-[-.04em]">Experience</h2>
           <div className="border-t border-[var(--line)]">

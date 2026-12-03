@@ -18,7 +18,7 @@ ESP32-based smart-home automation project combining sensors, relays, MQTT and Al
 
 ## Focus
 
-Python · Machine Learning · Software · Embedded Systems · Intelligent Systems
+Python · Machine Learning · Software · Embedded Systems · Automation & Control
 
 ## Approach
 
