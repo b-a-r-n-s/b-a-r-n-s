@@ -35,7 +35,7 @@ export default function Menu() {
         aria-label="Open menu"
         aria-expanded={open}
         onClick={() => setOpen(true)}
-        className="mono relative z-[60] flex items-center gap-3 text-[11px] tracking-[.18em]"
+        className="mono site-menu-trigger flex items-center gap-3 text-[11px] tracking-[.18em]"
       >
         MENU <span className="text-[var(--purple)]">+</span>
       </button>

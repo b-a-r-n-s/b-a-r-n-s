@@ -27,3 +27,9 @@
 @media(max-width:700px){.menu-panel{width:min(380px,90vw);padding:22px 20px max(20px,env(safe-area-inset-bottom))}.menu-panel-header{padding-bottom:17px}.menu-panel-link{gap:12px;padding:clamp(18px,3vh,24px) 0}.menu-panel-label{font-size:clamp(1.45rem,7vw,2rem)}.menu-panel-footer{margin-top:18px;padding-top:18px}}
 @media(max-height:560px){.menu-panel{padding-top:16px}.menu-panel-nav{justify-content:flex-start}.menu-panel-link{padding:14px 0}.menu-panel-footer{margin-top:14px;padding-top:14px}}
 @media(prefers-reduced-motion:reduce){.menu-panel,.menu-backdrop{animation:none}}
+
+/* Persistent menu: keep the existing page headers and reserve room for the fixed control. */
+.site-menu-trigger{position:fixed;top:max(8px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));z-index:900;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--text);cursor:pointer}
+.site-menu-trigger:focus-visible{outline:2px solid var(--purple);outline-offset:3px}
+main > header{padding-right:6rem;gap:.5rem;flex-wrap:wrap}
+@media(min-width:768px){.site-menu-trigger{top:max(12px,env(safe-area-inset-top));right:max(32px,env(safe-area-inset-right))}}
