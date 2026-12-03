@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   authors: [{ name: fullName, url: siteUrl }],
   creator: fullName,
   robots: { index: true, follow: true },
+  verification: { google: "5A06bDt9UfbtQ5eAJ07r8fvnmqb2I_n2lp2bR6ss_Nk" },
   icons: { icon: "/icon.svg" },
 };
 
