@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ProjectVisual from "@/components/ProjectVisual";
+import ProjectVisual, { ScreenshotImage } from "@/components/ProjectVisual";
 import { projects, projectCases } from "@/lib/projects";
 
 export function generateStaticParams() {
@@ -55,12 +55,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               {projectCase.note && <p className="mt-5 text-xs leading-6 text-[var(--muted)]">{projectCase.note}</p>}
             </div>
           </div>
-          {projectCase.gallery?.map((item) => (
-            <figure key={item.src} className="mx-auto mt-12 max-w-[1400px]">
-              <img src={item.src} alt={item.alt} loading="lazy" className="h-auto w-full border border-[var(--line)]" />
-              <figcaption className="mono mt-3 text-[10px] tracking-[.12em] text-[var(--muted)]">{item.caption}</figcaption>
-            </figure>
-          ))}
+          {projectCase.gallery && (
+            <div className={slug === "ai-engineer-roadmap" ? "mx-auto mt-12 grid max-w-[1200px] items-start gap-8 md:grid-cols-3" : "mx-auto mt-12 max-w-[1400px]"}>
+              {projectCase.gallery.map((item) => (
+                <figure key={item.src} className="min-w-0">
+                  <div className="overflow-hidden border border-[var(--line)]">
+                    <ScreenshotImage item={item} />
+                  </div>
+                  <figcaption className="mono mt-3 text-[10px] tracking-[.12em] text-[var(--muted)]">{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
         </section>
       )}
     </main>

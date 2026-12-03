@@ -68,6 +68,60 @@ export const projects: Project[] = [
   },
 ];
 
+export type ProjectScreenshot = {
+  src: string;
+  alt: string;
+  caption: string;
+  crop?: { width: number; height: number; top: number; bottom: number };
+};
+
+export const projectScreenshots: Record<"roadmapDashboard" | "roadmapProgress" | "roadmapLoading" | "triviaDashboard", ProjectScreenshot> = {
+  "roadmapDashboard": {
+    "src": "/projects/roadmap-dashboard.webp",
+    "alt": "AI Engineer Roadmap dashboard showing progress, achievements and learning phases",
+    "caption": "Learning dashboard",
+    "crop": {
+      "width": 691,
+      "height": 1536,
+      "top": 171,
+      "bottom": 1506
+    }
+  },
+  "roadmapProgress": {
+    "src": "/projects/roadmap-progress.webp",
+    "alt": "AI Engineer Roadmap learning phases and portfolio milestone checklist",
+    "caption": "Learning phases and project milestones",
+    "crop": {
+      "width": 691,
+      "height": 1536,
+      "top": 61,
+      "bottom": 1506
+    }
+  },
+  "roadmapLoading": {
+    "src": "/projects/roadmap-loading.webp",
+    "alt": "AI Engineer Roadmap terminal-style loading screen",
+    "caption": "Terminal-style loading screen",
+    "crop": {
+      "width": 691,
+      "height": 1536,
+      "top": 171,
+      "bottom": 1506
+    }
+  },
+  "triviaDashboard": {
+    "src": "/projects/trivia-dashboard.webp",
+    "alt": "TRIVIA 9JA interface with solo, community and friend game modes",
+    "caption": "Game mode selection",
+    "crop": {
+      "width": 1222,
+      "height": 1536,
+      "top": 296,
+      "bottom": 1536
+    }
+  }
+};
+
 export type ProjectCase = {
   role: string;
   summary: string;
@@ -75,7 +129,7 @@ export type ProjectCase = {
   repository: string;
   live: boolean;
   note?: string;
-  gallery?: { src: string; alt: string; caption: string }[];
+  gallery?: ProjectScreenshot[];
 };
 
 export const projectCases: Record<string, ProjectCase> = {
@@ -106,6 +160,7 @@ export const projectCases: Record<string, ProjectCase> = {
       "Learning progress stored locally"
     ],
     "live": true,
+    "gallery": [projectScreenshots.roadmapDashboard, projectScreenshots.roadmapProgress, projectScreenshots.roadmapLoading],
     "repository": "https://github.com/b-a-r-n-s/Roadmap_web"
   },
   "ai-ml-learning": {
