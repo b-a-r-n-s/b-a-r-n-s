@@ -48,6 +48,14 @@ export default function ProjectVisual({ type }: Props) {
     );
   }
 
+  if (type === "ai-ml-learning") {
+    return (
+      <div className="overflow-hidden border border-[var(--line)] bg-[var(--surface)]">
+        <img src="/projects/ml-experiments.svg" alt="Machine learning experiment workflow showing data preparation, training and evaluation, based on repository exercises" loading="lazy" className="block h-auto w-full" />
+      </div>
+    );
+  }
+
   if (type === "autonomous-ground-vehicle") {
     return (
       <div className="overflow-hidden border border-[var(--line)] bg-[var(--surface)]">
