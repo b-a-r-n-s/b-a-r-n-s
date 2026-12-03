@@ -1,16 +1,50 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import Menu from "@/components/Menu";
+import { siteUrl, siteName, fullName, homeTitle, homeDescription, pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Barnabas Adejo — Engineer / Builder",
-  description: "Electrical and Electronics Engineering student building toward AI Engineering.",
+  ...pageMetadata(homeTitle, homeDescription, "/"),
+  metadataBase: new URL(siteUrl),
+  title: { default: homeTitle, template: "%s | " + siteName },
+  applicationName: siteName,
+  authors: [{ name: fullName, url: siteUrl }],
+  creator: fullName,
+  robots: { index: true, follow: true },
+  icons: { icon: "/icon.svg" },
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": siteUrl + "/#person",
+      name: fullName,
+      alternateName: [siteName, "Barnas"],
+      url: siteUrl,
+      sameAs: ["https://github.com/b-a-r-n-s", "https://www.linkedin.com/in/adejo-barnzzz"],
+      description: "Electrical and Electronics Engineering undergraduate with interests in software, machine learning, automation and control.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": siteUrl + "/#website",
+      url: siteUrl,
+      name: siteName,
+      description: homeDescription,
+      publisher: { "@id": siteUrl + "/#person" },
+      inLanguage: "en",
+    },
+  ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}<Menu /></body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+        {children}<Menu />
+      </body>
     </html>
   );
 }

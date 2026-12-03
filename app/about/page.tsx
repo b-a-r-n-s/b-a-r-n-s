@@ -1,4 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+
+export const metadata = pageMetadata("About", "Meet Barnabas Adejo, an Electrical and Electronics Engineering undergraduate at FUTA with interests in software, data, machine learning and automation.", "/about");
 
 export default function About() {
   return (

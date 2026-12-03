@@ -1,4 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+
+export const metadata = pageMetadata("Contact", "Contact Barnabas Adejo for project discussions, research collaboration and professional opportunities. Connect by email, GitHub or LinkedIn.", "/contact");
 
 const email = "adejobarnabas0@gmail.com";
 const socials = [

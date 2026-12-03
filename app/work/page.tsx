@@ -1,6 +1,9 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import ProjectVisual from "@/components/ProjectVisual";
 import { projects } from "@/lib/projects";
+
+export const metadata = pageMetadata("Projects", "Explore six projects by Barnabas Adejo, covering web development, AI and machine learning, ESP32 automation and vehicle control simulation.", "/work");
 
 export default function WorkPage() {
   return (

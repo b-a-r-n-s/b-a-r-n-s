@@ -1,4 +1,7 @@
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+
+export const metadata = pageMetadata("Experience & Skills", "Explore Barnabas Adejo’s industrial training at NGIC, research experience, engineering skills, certifications and professional communities.", "/experience");
 
 const experience = [
   { role: "Research Programme Participant", org: "Catch the Researcher Young Programme (CRYP) · NCDMB & CypherCrescent", date: "Jul – Nov 2026", details: ["Received training in data analytics, research methodology and digital technologies.", "Co-developed a research proposal integrating embedded systems, IoT, predictive analytics and transformer protection.", "Team proposal selected as one of seven presented at the closing ceremony."] },
