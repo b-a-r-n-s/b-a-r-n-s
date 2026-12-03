@@ -67,3 +67,90 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "Vite", "Supabase"],
   },
 ];
+
+export type ProjectCase = {
+  role: string;
+  summary: string;
+  points: string[];
+  repository: string;
+  live: boolean;
+  note?: string;
+  gallery?: { src: string; alt: string; caption: string }[];
+};
+
+export const projectCases: Record<string, ProjectCase> = {
+  "ig-easy-auto": {
+    "role": "Client website",
+    "summary": "Built for IG Easy Auto Limited as a real client project, connecting a customer-facing dealership website with administrative tools for managing dealership data.",
+    "points": [
+      "Vehicle sales and procurement workflows",
+      "Application forms and dealership data management",
+      "Deployment for a real client"
+    ],
+    "live": true,
+    "gallery": [
+      {
+        "src": "/projects/ig-easy-auto-vehicles.webp",
+        "alt": "IG Easy Auto vehicle listings",
+        "caption": "Vehicle listings"
+      }
+    ],
+    "repository": "https://github.com/b-a-r-n-s/IG-s-EASY-AUTO-LIMITED-"
+  },
+  "ai-engineer-roadmap": {
+    "role": "Personal learning tool",
+    "summary": "Built to organise my AI engineering studies and track my progress through a structured learning path.",
+    "points": [
+      "21 learning modules and lesson pages",
+      "Progress and streak tracking",
+      "Learning progress stored locally"
+    ],
+    "live": true,
+    "repository": "https://github.com/b-a-r-n-s/Roadmap_web"
+  },
+  "ai-ml-learning": {
+    "role": "Learning repository · in progress",
+    "summary": "A record of exercises and experiments as I progress from Python fundamentals through data analysis and machine learning.",
+    "points": [
+      "Python, NumPy and Pandas exercises",
+      "Data analysis and visualisation",
+      "Classification, model evaluation and clustering topics being explored"
+    ],
+    "live": false,
+    "repository": "https://github.com/b-a-r-n-s/ai-ml-learning"
+  },
+  "arduino-smart-home": {
+    "role": "Engineering team project",
+    "summary": "An ESP32-based smart-room automation project combining sensors, relay control and connected-device communication.",
+    "points": [
+      "Temperature, humidity and distance sensing",
+      "Light and fan relay control",
+      "MQTT communication and Alexa integration"
+    ],
+    "note": "The firmware was adapted from the EEE-405-Grp-1 project by winsznx; this repository is a record of team project work and learning, not a claim of independently authored firmware.",
+    "live": false,
+    "repository": "https://github.com/b-a-r-n-s/arduino-smart-home"
+  },
+  "autonomous-ground-vehicle": {
+    "role": "Modelling and control · in progress",
+    "summary": "A staged engineering project exploring nonlinear vehicle modelling, state-space concepts and feedback control.",
+    "points": [
+      "Completed open-loop kinematic bicycle model in Python",
+      "Euler integration and vehicle trajectory simulation",
+      "PID and LQR feedback control are planned next-stage work"
+    ],
+    "live": false,
+    "repository": "https://github.com/b-a-r-n-s/autonomous-ground-vehicle"
+  },
+  "trivia-9ja": {
+    "role": "Interactive web game",
+    "summary": "A Nigerian trivia game designed around knowledge, competition and replayability.",
+    "points": [
+      "Solo gameplay and community challenges",
+      "Player profiles and progression",
+      "Multilingual support"
+    ],
+    "live": true,
+    "repository": "https://github.com/b-a-r-n-s/TRIVIA-9JA"
+  }
+};

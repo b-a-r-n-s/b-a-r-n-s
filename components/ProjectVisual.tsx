@@ -14,6 +14,14 @@ export default function ProjectVisual({ type }: Props) {
     );
   }
 
+  if (type === "autonomous-ground-vehicle") {
+    return (
+      <div className="overflow-hidden border border-[var(--line)] bg-[var(--surface)]">
+        <img src="/projects/vehicle-trajectory.svg" alt="Open-loop trajectory reproduced from the Stage 1 kinematic bicycle model" className="block h-auto w-full" />
+      </div>
+    );
+  }
+
   return (
     <div className={`project-visual project-visual-${type}`} aria-hidden="true">
       <div className="visual-grid" />

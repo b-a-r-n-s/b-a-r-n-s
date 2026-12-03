@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProjectVisual from "@/components/ProjectVisual";
-import { projects } from "@/lib/projects";
+import { projects, projectCases } from "@/lib/projects";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -11,6 +11,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const project = projects.find((item) => item.slug === slug);
   if (!project) notFound();
+  const projectCase = projectCases[slug];
 
   return (
     <main className="min-h-screen site-grid px-6 py-6 md:px-10 md:py-8">
@@ -29,7 +30,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             {project.stack.map((item) => <span key={item} className="mono border border-[var(--line)] px-3 py-2 text-[9px] tracking-[.08em] text-[var(--muted)]">{item}</span>)}
           </div>
           <div className="mt-10 flex flex-wrap gap-3">
-            <a href={project.href} target="_blank" rel="noreferrer" className="inline-flex border border-[var(--text)] px-5 py-3 text-[10px] tracking-[.14em] transition-all duration-300 hover:bg-[var(--text)] hover:text-[var(--bg)]">OPEN PROJECT ↗</a>
+            <a href={project.href} target="_blank" rel="noreferrer" className="inline-flex border border-[var(--text)] px-5 py-3 text-[10px] tracking-[.14em] transition-all duration-300 hover:bg-[var(--text)] hover:text-[var(--bg)]">{projectCase?.live ? "LIVE PROJECT ↗" : "VIEW REPOSITORY ↗"}</a>
+            {projectCase?.live && <a href={projectCase.repository} target="_blank" rel="noreferrer" className="inline-flex border border-[var(--line)] px-5 py-3 text-[10px] tracking-[.14em] text-[var(--muted)] hover:text-[var(--text)]">SOURCE CODE ↗</a>}
             <Link href="/contact" className="inline-flex border border-[var(--line)] px-5 py-3 text-[10px] tracking-[.14em] text-[var(--muted)] hover:text-[var(--text)]">CONTACT</Link>
           </div>
         </div>
@@ -37,6 +39,30 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <ProjectVisual type={project.slug} />
         </div>
       </section>
+      {projectCase && (
+        <section className="border-t border-[var(--line)] py-16 md:py-24">
+          <div className="mx-auto grid max-w-[1400px] gap-10 md:grid-cols-[1fr_1.3fr]">
+            <div>
+              <p className="mono text-[10px] tracking-[.18em] text-[var(--blue)]">PROJECT CONTEXT</p>
+              <h2 className="mt-5 text-3xl tracking-[-.04em] md:text-5xl">{projectCase.role}</h2>
+              <p className="mt-5 max-w-xl text-sm leading-7 text-[var(--muted)]">{projectCase.summary}</p>
+            </div>
+            <div>
+              <h3 className="text-xl tracking-[-.03em]">Project highlights</h3>
+              <ul className="mt-5 border-t border-[var(--line)]">
+                {projectCase.points.map((point) => <li key={point} className="border-b border-[var(--line)] py-4 text-sm leading-6 text-[var(--muted)]">{point}</li>)}
+              </ul>
+              {projectCase.note && <p className="mt-5 text-xs leading-6 text-[var(--muted)]">{projectCase.note}</p>}
+            </div>
+          </div>
+          {projectCase.gallery?.map((item) => (
+            <figure key={item.src} className="mx-auto mt-12 max-w-[1400px]">
+              <img src={item.src} alt={item.alt} loading="lazy" className="h-auto w-full border border-[var(--line)]" />
+              <figcaption className="mono mt-3 text-[10px] tracking-[.12em] text-[var(--muted)]">{item.caption}</figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
     </main>
   );
 }
