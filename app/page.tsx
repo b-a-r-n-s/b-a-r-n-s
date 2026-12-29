@@ -1,3 +1,198 @@
-"use client";
-import{useEffect,useRef}from"react";import gsap from"gsap";import{ScrollTrigger}from"gsap/ScrollTrigger";import Link from"next/link";import ProjectVisual from"@/components/ProjectVisual";import{projects}from"@/lib/projects";gsap.registerPlugin(ScrollTrigger);
-export default function Home(){const page=useRef<HTMLElement>(null);useEffect(()=>{const ctx=gsap.context(()=>{gsap.timeline({defaults:{ease:"power4.out"}}).from(".nav",{y:-20,opacity:0,duration:.7}).from(".eyebrow",{y:20,opacity:0,duration:.6},"-=.3").from(".hero-line",{yPercent:110,duration:1,stagger:.08},"-=.3").from(".hero-copy",{y:20,opacity:0,duration:.7},"-=.6").from(".hero-image-bg",{opacity:0,scale:1.04,duration:1.2},"-=.9");if(window.innerWidth>700){gsap.to(".hero-image-bg img",{yPercent:-2,scale:1,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}})}gsap.to(".hero-title",{xPercent:-4,opacity:.92,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});gsap.from(".about-reveal",{y:70,opacity:0,duration:1,scrollTrigger:{trigger:".about",start:"top 78%"}});gsap.utils.toArray<HTMLElement>(".project-row").forEach(r=>gsap.from(r,{y:45,opacity:0,duration:.8,scrollTrigger:{trigger:r,start:"top 88%"}}))},page);return()=>ctx.revert()},[]);return <main ref={page}><section className="hero site-grid glow relative min-h-screen overflow-hidden px-6 py-6 md:px-10 md:py-7"><div className="hero-image-bg pointer-events-none absolute inset-0 z-0"><picture><source media="(max-width: 1100px)" srcSet="/portraits/file_00000000b898820eae6e6d1bd85af887.png"/><img src="/portraits/file_00000000acd882469b3a4cba2088e287.png" alt=""/></picture><div className="hero-image-gradient"/></div><nav className="nav relative z-20 flex items-center justify-between border-b border-[var(--line)] pb-5 text-[11px] tracking-[.16em]"><Link href="/">BARNABAS ADEJO</Link></nav><div className="relative z-10 flex min-h-[calc(100vh-90px)] flex-col justify-center py-16 md:grid md:grid-cols-[1.08fr_.92fr] md:items-center md:gap-12"><div className="hero-title"><p className="eyebrow mono mb-7 text-[10px] tracking-[.2em] text-[var(--blue)]">ELECTRICAL &amp; ELECTRONICS ENGINEERING</p><h1 className="max-w-5xl text-[15vw] font-semibold leading-[.86] tracking-[-.07em] md:text-[8.3vw]"><span className="reveal-line block"><span className="hero-line">Barnabas</span></span><span className="reveal-line block"><span className="hero-line">Adejo</span></span></h1><p className="hero-copy mt-8 max-w-lg text-sm leading-7 text-[var(--muted)] md:text-base">Engineering, software and machine learning.<br/>Learning by building.</p><div className="hero-actions mt-8 flex items-center gap-7"><Link href="/work" className="hero-button">View projects <span>↗</span></Link><Link href="/about" className="hero-link">About me</Link></div></div></div><div className="hero-meta absolute bottom-7 left-6 right-6 z-10 flex items-center md:left-10 md:right-10"><span className="mono text-[9px] tracking-[.18em] text-[var(--muted)]">SCROLL TO EXPLORE</span></div></section><section className="about border-y border-[var(--line)] px-6 py-28 md:px-10 md:py-40"><div className="about-reveal mx-auto max-w-[1400px]"><p className="mono mb-10 text-[10px] tracking-[.2em] text-[var(--blue)]">01 / ABOUT</p><h2 className="max-w-6xl text-[10vw] font-semibold leading-[.9] tracking-[-.065em] md:text-[6vw]">I&apos;m interested in <span className="text-[var(--muted)]">how things work</span> — and in building them.</h2><p className="mt-12 ml-auto max-w-xl text-sm leading-7 text-[var(--muted)] md:text-base">Electrical engineering, software and machine learning, connected by a habit of learning through projects.</p></div></section><section id="work" className="px-6 py-28 md:px-10 md:py-40"><div className="mb-20 flex items-end justify-between border-b border-[var(--line)] pb-5"><p className="mono text-[10px] tracking-[.2em] text-[var(--blue)]">02 / WORK</p><Link href="/work" className="mono text-[9px] text-[var(--muted)]">ALL WORK ↗</Link></div><div className="mx-auto max-w-[1500px]">{projects.map(p=><Link key={p.slug} href={"/work/"+p.slug} className="project-row group block border-b border-[var(--line)] py-10 md:py-16"><div className="grid items-center gap-7 md:grid-cols-[70px_1fr_1fr]"><span className="mono text-[10px] text-[var(--muted)]">{p.number}</span><div><h3 className="text-4xl font-semibold tracking-[-.045em] transition-transform duration-500 group-hover:translate-x-2 md:text-6xl">{p.title}</h3><p className="mt-3 max-w-md text-sm leading-6 text-[var(--muted)]">{p.description}</p></div><ProjectVisual type={p.slug}/></div></Link>)}</div></section><footer className="border-t border-[var(--line)] px-6 py-20 md:px-10 md:py-28"><div className="flex flex-col gap-12 md:flex-row md:items-end md:justify-between"><div><p className="mono mb-5 text-[10px] tracking-[.2em] text-[var(--blue)]">03 / CONTACT</p><Link href="/contact" className="text-[9vw] font-semibold tracking-[-.065em] md:text-[6vw]">Get in touch.</Link></div><p className="mono text-[9px] tracking-[.15em] text-[var(--muted)]">BARNABAS ADEJO / NIGERIA</p></div></footer></main>}
+import Link from "next/link";
+import ProjectCard from "@/components/ProjectCard";
+import SiteFooter from "@/components/SiteFooter";
+import { projects } from "@/lib/projects";
+
+const credentials = [
+  {
+    index: "01",
+    label: "Industrial Training",
+    title: "NNPC Gas Infrastructure Company",
+    detail:
+      "SIWES Maintenance Intern — Pietro Fiorentini SCADA/HMI monitoring, slam-shut valve troubleshooting, and station checks.",
+  },
+  {
+    index: "02",
+    label: "Research Programme",
+    title: "NCDMB & CypherCrescent (CRYP)",
+    detail:
+      "Co-developed an embedded IoT and predictive transformer protection proposal selected among the top seven presented.",
+  },
+  {
+    index: "03",
+    label: "Honours & Competitions",
+    title: "IYMC Bronze · AI Hackathon 2nd",
+    detail:
+      "Top 350 globally and Top 35 in Nigeria in the International Youth Math Challenge; 2nd place in the 2025 AI Hackathon.",
+  },
+];
+
+export default function Home() {
+  return (
+    <main>
+      {/* Hero */}
+      <section className="border-b border-[var(--line)]">
+        <div className="site-container py-14 md:py-20 lg:py-24">
+          <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+            <div className="min-w-0">
+              <p className="section-label animate-in">
+                <span className="section-label-dot" aria-hidden="true" />
+                Electrical &amp; Electronics Engineering · FUTA
+              </p>
+
+              <h1 className="animate-in animate-delay-1 mt-5 text-[clamp(2.75rem,5.5vw,4.65rem)] font-semibold leading-[1.03] tracking-[-0.04em] text-[var(--text)]">
+                Barnabas Adejo
+              </h1>
+
+              <p className="animate-in animate-delay-2 mt-6 max-w-[34rem] text-[16px] leading-[1.7] text-[var(--text-secondary)] md:text-[18px]">
+                Systems-minded engineering undergraduate working across
+                production web platforms, ESP32 automation, machine learning,
+                and Python control models.
+              </p>
+
+              <p className="mono animate-in animate-delay-2 mt-5 text-[11px] tracking-[0.12em] text-[var(--dim)] uppercase">
+                Focus: Full-Stack Web / Embedded IoT / ML / Control Systems
+              </p>
+
+              <div className="animate-in animate-delay-3 mt-8 flex flex-wrap items-center gap-3">
+                <Link href="/work" className="btn-primary">
+                  <span>View Projects</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+                <Link href="/experience" className="btn-secondary">
+                  <span>About &amp; Experience</span>
+                </Link>
+              </div>
+            </div>
+
+            <figure className="animate-in animate-delay-2 mx-auto w-full max-w-[440px] lg:ml-auto lg:mr-0">
+              <div className="overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-2.5 sm:p-3">
+                <div className="aspect-square overflow-hidden rounded-[2px] bg-[#070812]">
+                  <img
+                    src="/portraits/file_000000001d4481f4ada06512fb06813a.png"
+                    alt="Portrait of Barnabas Adejo"
+                    className="h-full w-full object-cover object-center"
+                  />
+                </div>
+                <figcaption className="mono mt-2.5 flex items-center justify-between px-1 text-[10.5px] tracking-[0.12em] text-[var(--muted)] uppercase">
+                  <span>Adejo Barnabas · Nigeria</span>
+                  <span className="text-[var(--dim)]">EEE · FUTA</span>
+                </figcaption>
+              </div>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Credentials strip */}
+      <section
+        aria-label="Engineering credentials"
+        className="border-b border-[var(--line)] bg-[var(--bg-elevated)]"
+      >
+        <div className="site-container">
+          <div className="grid divide-y divide-[var(--line)] md:grid-cols-3 md:divide-x md:divide-y-0">
+            {credentials.map((item) => (
+              <div
+                key={item.index}
+                className="py-7 md:px-7 md:py-8 md:first:pl-0 md:last:pr-0"
+              >
+                <p className="mono text-[10.5px] tracking-[0.14em] text-[var(--blue)] uppercase">
+                  {item.index} / {item.label}
+                </p>
+                <h2 className="mt-2.5 text-[16px] font-semibold tracking-[-0.015em] text-[var(--text)]">
+                  {item.title}
+                </h2>
+                <p className="mt-2 text-[13.5px] leading-6 text-[var(--muted)]">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Selected Work */}
+      <section id="work" className="py-20 md:py-28">
+        <div className="site-container">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--line)] pb-5">
+            <div>
+              <p className="section-label">
+                <span className="section-label-dot" aria-hidden="true" />
+                Selected Work
+              </p>
+              <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[var(--text)] md:text-4xl">
+                Projects &amp; technical builds
+              </h2>
+            </div>
+
+            <Link
+              href="/work"
+              className="mono inline-flex items-center gap-2 text-[11px] tracking-[0.14em] text-[var(--muted)] uppercase transition-colors hover:text-[var(--text)]"
+            >
+              <span>Archive ({String(projects.length).padStart(2, "0")})</span>
+              <span aria-hidden="true" className="text-[var(--blue)]">
+                ↗
+              </span>
+            </Link>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {projects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Approach / Background summary */}
+      <section className="border-t border-[var(--line)] py-20 md:py-24">
+        <div className="site-container">
+          <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+            <div>
+              <p className="section-label">
+                <span className="section-label-dot" aria-hidden="true" />
+                Background
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--text)] md:text-[38px]">
+                Hardware discipline applied to software and machine learning.
+              </h2>
+            </div>
+
+            <div className="space-y-5 text-[15px] leading-[1.75] text-[var(--muted)] md:text-[16px]">
+              <p>
+                Studying Electrical and Electronics Engineering at the Federal
+                University of Technology, Akure shaped how I think about
+                systems—from physical instrumentation and industrial SCADA
+                checks to feedback loops and numerical modelling.
+              </p>
+              <p>
+                Software lets me test ideas quickly and ship working tools,
+                while machine learning and control engineering bring the math
+                and real-world systems together. Every project here documents
+                something built, tested, and documented honestly.
+              </p>
+              <div className="flex flex-wrap items-center gap-6 pt-2">
+                <Link
+                  href="/about"
+                  className="mono inline-flex items-center gap-2 text-xs tracking-[0.12em] text-[var(--text)] uppercase transition-colors hover:text-[var(--blue)]"
+                >
+                  <span>Read more about me</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+                <Link
+                  href="/experience"
+                  className="mono inline-flex items-center gap-2 text-xs tracking-[0.12em] text-[var(--muted)] uppercase transition-colors hover:text-[var(--text)]"
+                >
+                  <span>Full experience &amp; skills</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SiteFooter />
+    </main>
+  );
+}

@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Menu from "@/components/Menu";
-import { siteUrl, siteName, fullName, homeTitle, homeDescription, pageMetadata } from "@/lib/seo";
+import SiteHeader from "@/components/SiteHeader";
+import {
+  siteUrl,
+  siteName,
+  fullName,
+  homeTitle,
+  homeDescription,
+  pageMetadata,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata(homeTitle, homeDescription, "/"),
@@ -24,8 +31,12 @@ const structuredData = {
       name: fullName,
       alternateName: [siteName, "Barnas"],
       url: siteUrl,
-      sameAs: ["https://github.com/b-a-r-n-s", "https://www.linkedin.com/in/adejo-barnzzz"],
-      description: "Electrical and Electronics Engineering undergraduate with interests in software, machine learning, automation and control.",
+      sameAs: [
+        "https://github.com/b-a-r-n-s",
+        "https://www.linkedin.com/in/adejo-barnzzz",
+      ],
+      description:
+        "Electrical and Electronics Engineering undergraduate with interests in software, machine learning, automation and control.",
     },
     {
       "@type": "WebSite",
@@ -39,12 +50,32 @@ const structuredData = {
   ],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
-        {children}<Menu />
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"
+        />
+      </head>
+      <body className="flex min-h-screen flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+        <SiteHeader />
+        <div className="flex-1">{children}</div>
       </body>
     </html>
   );

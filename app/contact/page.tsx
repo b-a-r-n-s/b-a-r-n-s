@@ -1,57 +1,140 @@
 import { pageMetadata } from "@/lib/seo";
-import Link from "next/link";
+import CopyEmailButton from "@/components/CopyEmailButton";
+import SiteFooter from "@/components/SiteFooter";
 
-export const metadata = pageMetadata("Contact", "Contact Barnabas Adejo for project discussions, research collaboration and professional opportunities. Connect by email, GitHub or LinkedIn.", "/contact");
+export const metadata = pageMetadata(
+  "Contact",
+  "Contact Barnabas Adejo for project discussions, research collaboration and professional opportunities. Connect by email, GitHub or LinkedIn.",
+  "/contact"
+);
 
 const email = "adejobarnabas0@gmail.com";
-const socials = [
-  { number: "01", name: "GitHub", description: "Repositories and projects", href: "https://github.com/b-a-r-n-s" },
-  { number: "02", name: "LinkedIn", description: "Professional profile", href: "https://www.linkedin.com/in/adejo-barnzzz" },
+
+const channels = [
+  {
+    number: "01",
+    name: "GitHub",
+    handle: "@b-a-r-n-s",
+    description: "Source repositories, simulations, and active engineering logs.",
+    href: "https://github.com/b-a-r-n-s",
+  },
+  {
+    number: "02",
+    name: "LinkedIn",
+    handle: "in/adejo-barnzzz",
+    description: "Industrial training record, certifications, and professional updates.",
+    href: "https://www.linkedin.com/in/adejo-barnzzz",
+  },
 ];
 
 export default function Contact() {
   return (
-    <main className="secondary-page contact-page min-h-screen px-6 py-6 md:px-10 md:py-7">
-      <header className="flex items-center justify-between border-b border-[var(--line)] pb-5 text-[11px] tracking-[.18em]">
-        <Link href="/">BARNABAS ADEJO</Link>
-        <Link href="/">HOME ↗</Link>
-      </header>
-      <section className="contact-shell mx-auto max-w-[1400px]">
-        <div className="contact-intro">
-          <p className="mono text-[10px] tracking-[.2em] text-[var(--blue)]">04 / CONTACT</p>
-          <h1 className="contact-heading mt-8">Good work starts with a <span>conversation.</span></h1>
-          <p className="mt-6 max-w-lg text-sm leading-7 text-[var(--muted)] md:text-base">
-            Have a project in mind, a research idea or an opportunity to collaborate? I&apos;d like to hear from you.
-          </p>
-          <div className="contact-meta mono mt-9 text-[10px] tracking-[.15em] text-[var(--muted)]">
-            <span aria-hidden="true" className="contact-dot" /> BASED IN NIGERIA
-          </div>
-        </div>
-        <div className="contact-links min-w-0">
-          <div className="contact-email">
-            <p className="mono text-[10px] tracking-[.18em] text-[var(--blue)]">DIRECT CONTACT / EMAIL</p>
-            <h2 className="mt-5 text-2xl font-semibold tracking-[-.035em] md:text-3xl">Drop me a line.</h2>
-            <a className="contact-address mt-3 block" href={`mailto:${email}`}>{email}</a>
-            <a className="contact-cta mt-7" href={`mailto:${email}`}>Send an email <span aria-hidden="true">↗</span></a>
-          </div>
-          <div className="contact-socials">
-            {socials.map((social) => (
-              <a key={social.name} href={social.href} target="_blank" rel="noreferrer" className="contact-social">
-                <span className="mono text-[10px] text-[var(--blue)]">{social.number}</span>
-                <span className="min-w-0">
-                  <span className="block text-lg font-semibold tracking-[-.025em]">{social.name}</span>
-                  <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">{social.description}</span>
-                </span>
-                <span className="contact-arrow" aria-hidden="true">↗</span>
-              </a>
-            ))}
+    <main>
+      <section className="py-14 md:py-24">
+        <div className="site-container">
+          <div className="grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+            <div>
+              <p className="section-label">
+                <span className="section-label-dot" aria-hidden="true" />
+                04 / Contact
+              </p>
+
+              <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--text)] md:text-6xl">
+                Get in touch.
+              </h1>
+
+              <p className="mt-5 max-w-lg text-[15px] leading-[1.75] text-[var(--text-secondary)] md:text-[17px]">
+                Reach out regarding engineering internships, software projects,
+                embedded systems, or research collaboration.
+              </p>
+
+              <dl className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-[var(--line)] pt-7">
+                <div>
+                  <dt className="mono text-[10.5px] tracking-[0.14em] text-[var(--dim)] uppercase">
+                    Location
+                  </dt>
+                  <dd className="mt-1.5 text-[14px] text-[var(--text)]">
+                    Nigeria (WAT / UTC+1)
+                  </dd>
+                </div>
+                <div>
+                  <dt className="mono text-[10.5px] tracking-[0.14em] text-[var(--dim)] uppercase">
+                    Primary Channel
+                  </dt>
+                  <dd className="mt-1.5 text-[14px] text-[var(--text)]">
+                    Direct Email
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface)]">
+              <div className="border-b border-[var(--line)] p-6 sm:p-8">
+                <p className="mono text-[11px] tracking-[0.14em] text-[var(--blue)] uppercase">
+                  Direct Email
+                </p>
+                <a
+                  href={`mailto:${email}`}
+                  className="mt-3 block break-all text-xl font-semibold tracking-[-0.02em] text-[var(--text)] transition-colors hover:text-[var(--blue)] sm:text-2xl"
+                >
+                  {email}
+                </a>
+                <p className="mt-2 text-[13.5px] leading-6 text-[var(--muted)]">
+                  Best for detailed project scopes, internship inquiries, or
+                  technical discussions.
+                </p>
+
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a href={`mailto:${email}`} className="btn-primary">
+                    <span>Send Email</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <CopyEmailButton email={email} />
+                </div>
+              </div>
+
+              <div className="divide-y divide-[var(--line)]">
+                {channels.map((channel) => (
+                  <a
+                    key={channel.name}
+                    href={channel.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group flex items-start justify-between gap-4 p-6 transition-colors hover:bg-[var(--surface-hover)] sm:px-8"
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="mono mt-1 text-[11px] text-[var(--blue)]">
+                        {channel.number}
+                      </span>
+                      <div>
+                        <div className="flex flex-wrap items-baseline gap-2.5">
+                          <span className="text-[16px] font-semibold tracking-[-0.02em] text-[var(--text)]">
+                            {channel.name}
+                          </span>
+                          <span className="mono text-[11px] text-[var(--dim)]">
+                            {channel.handle}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[13px] leading-5 text-[var(--muted)]">
+                          {channel.description}
+                        </p>
+                      </div>
+                    </div>
+                    <span
+                      aria-hidden="true"
+                      className="mt-1 shrink-0 text-sm text-[var(--muted)] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--blue)]"
+                    >
+                      ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
-      <footer className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-5 border-t border-[var(--line)] py-7">
-        <p className="mono text-[10px] tracking-[.12em] text-[var(--muted)]">ENGINEERING / SOFTWARE / MACHINE LEARNING</p>
-        <Link href="/work" className="mono text-[10px] tracking-[.12em]">EXPLORE MY WORK ↗</Link>
-      </footer>
+
+      <SiteFooter compact />
     </main>
   );
 }
