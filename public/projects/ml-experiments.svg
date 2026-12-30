@@ -10,8 +10,8 @@
   <line x1="32" y1="48" x2="768" y2="48" stroke="#1c2036" stroke-width="1"/>
 
   <!-- Header -->
-  <text x="32" y="84" font-family="Inter, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#f4f5fb" letter-spacing="-0.4">Supervised learning pipeline</text>
-  <text x="32" y="106" font-family="ui-monospace, 'IBM Plex Mono', monospace" font-size="11" fill="#8b92a9">Structured progression across data analysis, classification, and evaluation</text>
+  <text x="32" y="84" font-family="Inter, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#f4f5fb" letter-spacing="-0.4">Supervised learning workflow</text>
+  <text x="32" y="106" font-family="ui-monospace, 'IBM Plex Mono', monospace" font-size="11" fill="#8b92a9">Data preparation, model fitting, and held-out evaluation exercises</text>
 
   <!-- Pipeline cards -->
   <g>
@@ -80,6 +80,6 @@
     <text x="50" y="376"><tspan fill="#a78bfa">model</tspan><tspan fill="#f4f5fb"> = RandomForestClassifier(n_estimators=2, random_state=42)</tspan></text>
     <text x="50" y="402"><tspan fill="#38bdf8">model.fit</tspan><tspan fill="#f4f5fb">(X_train, y_train)</tspan></text>
     <text x="50" y="428"><tspan fill="#f4f5fb">predictions = </tspan><tspan fill="#38bdf8">model.predict</tspan><tspan fill="#f4f5fb">(X_test)</tspan></text>
-    <text x="50" y="450" fill="#5d647c" font-size="11"># Documented learning exercises — no synthetic benchmark claims</text>
+    <text x="50" y="450" fill="#5d647c" font-size="11"># Practice exercises from the repository</text>
   </g>
 </svg>

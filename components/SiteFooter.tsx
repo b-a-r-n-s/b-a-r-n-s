@@ -16,7 +16,7 @@ export default function SiteFooter({ compact = false }: Props) {
                 Contact
               </p>
               <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] text-[var(--text)] md:text-4xl">
-                Open to engineering internships, research collaborations, and product builds.
+                Want to work together or talk through a project?
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-3">
@@ -37,7 +37,7 @@ export default function SiteFooter({ compact = false }: Props) {
 
       <div className="site-container flex flex-col justify-between gap-4 py-7 sm:flex-row sm:items-center">
         <p className="mono text-[11px] tracking-[0.12em] text-[var(--muted)] uppercase">
-          Barnabas Adejo · Electrical &amp; Electronics Engineering, FUTA
+          Barnabas Adejo · Nigeria
         </p>
         <div className="flex flex-wrap items-center gap-6 text-xs text-[var(--muted)]">
           <a

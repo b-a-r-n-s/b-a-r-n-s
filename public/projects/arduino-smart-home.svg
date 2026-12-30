@@ -10,8 +10,8 @@
   <line x1="32" y1="48" x2="768" y2="48" stroke="#1c2036" stroke-width="1"/>
 
   <!-- Heading -->
-  <text x="32" y="84" font-family="Inter, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#f4f5fb" letter-spacing="-0.4">Smart-room control architecture</text>
-  <text x="32" y="106" font-family="ui-monospace, 'IBM Plex Mono', monospace" font-size="11" fill="#8b92a9">Sensor acquisition, local relay switching, and cloud voice telemetry</text>
+  <text x="32" y="84" font-family="Inter, -apple-system, sans-serif" font-size="24" font-weight="600" fill="#f4f5fb" letter-spacing="-0.4">Smart-room control setup</text>
+  <text x="32" y="106" font-family="ui-monospace, 'IBM Plex Mono', monospace" font-size="11" fill="#8b92a9">Room sensors, local relay switching, MQTT, and Alexa control</text>
 
   <!-- Connection bus traces -->
   <g fill="none" stroke-width="1.5">
