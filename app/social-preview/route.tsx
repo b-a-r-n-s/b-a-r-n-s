@@ -30,7 +30,7 @@ export function GET() {
             color: "#38bdf8",
           }}
         >
-          <span>ELECTRICAL &amp; ELECTRONICS ENGINEERING · FUTA</span>
+          <span>BARNABAS ADEJO</span>
           <span style={{ color: "#8b92a9" }}>NIGERIA</span>
         </div>
 
@@ -54,7 +54,7 @@ export function GET() {
               lineHeight: 1.4,
             }}
           >
-            Full-Stack Web · Embedded Systems · Machine Learning · Control
+            Web Software · Embedded Hardware · Machine Learning · Control
           </div>
         </div>
 
@@ -68,7 +68,7 @@ export function GET() {
             color: "#8b92a9",
           }}
         >
-          <span>BARNABAS ADEJO / PORTFOLIO</span>
+          <span>SELECTED WORK &amp; EXPERIENCE</span>
           <span style={{ color: "#f4f5fb" }}>b-a-r-n-s.vercel.app</span>
         </div>
       </div>

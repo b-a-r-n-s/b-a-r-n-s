@@ -4,7 +4,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export const metadata = pageMetadata(
   "Contact",
-  "Contact Barnabas Adejo for project discussions, research collaboration and professional opportunities. Connect by email, GitHub or LinkedIn.",
+  "Contact Barnabas Adejo by email, GitHub, or LinkedIn.",
   "/contact"
 );
 
@@ -15,14 +15,14 @@ const channels = [
     number: "01",
     name: "GitHub",
     handle: "@b-a-r-n-s",
-    description: "Source repositories, simulations, and active engineering logs.",
+    description: "Code, simulations, and work in progress.",
     href: "https://github.com/b-a-r-n-s",
   },
   {
     number: "02",
     name: "LinkedIn",
     handle: "in/adejo-barnzzz",
-    description: "Industrial training record, certifications, and professional updates.",
+    description: "Work history, certifications, and updates.",
     href: "https://www.linkedin.com/in/adejo-barnzzz",
   },
 ];
@@ -36,7 +36,7 @@ export default function Contact() {
             <div>
               <p className="section-label">
                 <span className="section-label-dot" aria-hidden="true" />
-                04 / Contact
+                Contact
               </p>
 
               <h1 className="mt-4 max-w-xl text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--text)] md:text-6xl">
@@ -44,8 +44,8 @@ export default function Contact() {
               </h1>
 
               <p className="mt-5 max-w-lg text-[15px] leading-[1.75] text-[var(--text-secondary)] md:text-[17px]">
-                Reach out regarding engineering internships, software projects,
-                embedded systems, or research collaboration.
+                If you have a project, an internship opportunity, or a technical
+                idea to talk through, email is the quickest way to reach me.
               </p>
 
               <dl className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-[var(--line)] pt-7">
@@ -54,12 +54,12 @@ export default function Contact() {
                     Location
                   </dt>
                   <dd className="mt-1.5 text-[14px] text-[var(--text)]">
-                    Nigeria (WAT / UTC+1)
+                    Nigeria (WAT)
                   </dd>
                 </div>
                 <div>
                   <dt className="mono text-[10.5px] tracking-[0.14em] text-[var(--dim)] uppercase">
-                    Primary Channel
+                    Preferred
                   </dt>
                   <dd className="mt-1.5 text-[14px] text-[var(--text)]">
                     Direct Email
@@ -71,7 +71,7 @@ export default function Contact() {
             <div className="overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface)]">
               <div className="border-b border-[var(--line)] p-6 sm:p-8">
                 <p className="mono text-[11px] tracking-[0.14em] text-[var(--blue)] uppercase">
-                  Direct Email
+                  Email
                 </p>
                 <a
                   href={`mailto:${email}`}
@@ -80,8 +80,7 @@ export default function Contact() {
                   {email}
                 </a>
                 <p className="mt-2 text-[13.5px] leading-6 text-[var(--muted)]">
-                  Best for detailed project scopes, internship inquiries, or
-                  technical discussions.
+                  I read and reply to all direct messages.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">

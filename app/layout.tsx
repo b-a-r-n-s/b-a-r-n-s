@@ -36,7 +36,7 @@ const structuredData = {
         "https://www.linkedin.com/in/adejo-barnzzz",
       ],
       description:
-        "Electrical and Electronics Engineering undergraduate with interests in software, machine learning, automation and control.",
+        "Builder working across web software, embedded hardware, machine learning, and control systems.",
     },
     {
       "@type": "WebSite",

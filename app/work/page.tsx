@@ -5,7 +5,7 @@ import { projects } from "@/lib/projects";
 
 export const metadata = pageMetadata(
   "Projects",
-  "Explore six projects by Barnabas Adejo, covering web development, AI and machine learning, ESP32 automation and vehicle control simulation.",
+  "Six projects by Barnabas Adejo across web development, machine learning, ESP32 automation, and vehicle control simulation.",
   "/work"
 );
 
@@ -16,15 +16,15 @@ export default function WorkPage() {
         <div className="site-container">
           <p className="section-label">
             <span className="section-label-dot" aria-hidden="true" />
-            01 / Work Archive
+            Work
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--text)] md:text-6xl">
-            Selected work
+            Projects
           </h1>
           <p className="mt-5 max-w-2xl text-[15px] leading-[1.7] text-[var(--muted)] md:text-[17px]">
-            Production client software, self-directed learning tools, embedded
-            automation, and control-systems simulations—documented with source
-            code and current build status.
+            Client work, personal tools, embedded setups, and Python
+            simulations. Each page links straight to the live site or source
+            code.
           </p>
 
           <div className="mt-12">

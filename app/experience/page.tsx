@@ -3,7 +3,7 @@ import SiteFooter from "@/components/SiteFooter";
 
 export const metadata = pageMetadata(
   "Experience & Skills",
-  "Explore Barnabas Adejo’s industrial training at NGIC, research experience, engineering skills, certifications and professional communities.",
+  "Industrial training at NGIC, research experience, technical skills, honours, and communities.",
   "/experience"
 );
 
@@ -145,14 +145,13 @@ export default function Experience() {
         <div className="site-container">
           <p className="section-label">
             <span className="section-label-dot" aria-hidden="true" />
-            03 / Experience &amp; Skills
+            Experience
           </p>
           <h1 className="mt-4 max-w-4xl text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-[var(--text)] md:text-6xl">
-            Industrial training, research, and technical capabilities.
+            Experience &amp; skills
           </h1>
           <p className="mt-5 max-w-2xl text-[15px] leading-[1.7] text-[var(--muted)] md:text-[17px]">
-            A structured record of field operations, embedded hardware training,
-            technical tools, honours, and engineering communities.
+            Industrial training, research programmes, tools I use, and honours.
           </p>
         </div>
       </section>
@@ -222,10 +221,10 @@ export default function Experience() {
               id="skills-heading"
               className="text-2xl font-semibold tracking-[-0.025em] text-[var(--text)] md:text-3xl"
             >
-              Technical Skills
+              Skills
             </h2>
             <span className="mono text-[11px] tracking-[0.12em] text-[var(--dim)] uppercase">
-              04 Domains
+              04 Areas
             </span>
           </div>
 
@@ -270,7 +269,7 @@ export default function Experience() {
               Certifications &amp; Honours
             </h2>
             <span className="mono text-[11px] tracking-[0.12em] text-[var(--dim)] uppercase">
-              2022 — 2026
+              2022 – 2026
             </span>
           </div>
 
@@ -308,10 +307,10 @@ export default function Experience() {
               id="communities-heading"
               className="text-2xl font-semibold tracking-[-0.025em] text-[var(--text)] md:text-3xl"
             >
-              Communities &amp; Affiliations
+              Communities
             </h2>
             <span className="mono text-[11px] tracking-[0.12em] text-[var(--dim)] uppercase">
-              {String(communities.length).padStart(2, "0")} Organisations
+              {String(communities.length).padStart(2, "0")} Groups
             </span>
           </div>
 

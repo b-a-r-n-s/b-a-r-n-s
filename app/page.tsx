@@ -3,27 +3,27 @@ import ProjectCard from "@/components/ProjectCard";
 import SiteFooter from "@/components/SiteFooter";
 import { projects } from "@/lib/projects";
 
-const credentials = [
+const highlights = [
   {
     index: "01",
     label: "Industrial Training",
     title: "NNPC Gas Infrastructure Company",
     detail:
-      "SIWES Maintenance Intern — Pietro Fiorentini SCADA/HMI monitoring, slam-shut valve troubleshooting, and station checks.",
+      "SIWES intern in the Maintenance Department. Monitored gas process parameters on Pietro Fiorentini SCADA/HMI and helped troubleshoot slam-shut valves.",
   },
   {
     index: "02",
-    label: "Research Programme",
+    label: "Research",
     title: "NCDMB & CypherCrescent (CRYP)",
     detail:
-      "Co-developed an embedded IoT and predictive transformer protection proposal selected among the top seven presented.",
+      "Co-developed a proposal on embedded IoT and predictive transformer protection, selected as one of seven presented at the closing ceremony.",
   },
   {
     index: "03",
-    label: "Honours & Competitions",
-    title: "IYMC Bronze · AI Hackathon 2nd",
+    label: "Honours",
+    title: "IYMC Bronze & AI Hackathon 2nd",
     detail:
-      "Top 350 globally and Top 35 in Nigeria in the International Youth Math Challenge; 2nd place in the 2025 AI Hackathon.",
+      "Placed in the top 350 globally (top 35 in Nigeria) in the International Youth Math Challenge, and finished second in a 2025 AI hackathon.",
   },
 ];
 
@@ -37,21 +37,16 @@ export default function Home() {
             <div className="min-w-0">
               <p className="section-label animate-in">
                 <span className="section-label-dot" aria-hidden="true" />
-                Electrical &amp; Electronics Engineering · FUTA
+                Software · Hardware · Control
               </p>
 
               <h1 className="animate-in animate-delay-1 mt-5 text-[clamp(2.75rem,5.5vw,4.65rem)] font-semibold leading-[1.03] tracking-[-0.04em] text-[var(--text)]">
                 Barnabas Adejo
               </h1>
 
-              <p className="animate-in animate-delay-2 mt-6 max-w-[34rem] text-[16px] leading-[1.7] text-[var(--text-secondary)] md:text-[18px]">
-                Systems-minded engineering undergraduate working across
-                production web platforms, ESP32 automation, machine learning,
-                and Python control models.
-              </p>
-
-              <p className="mono animate-in animate-delay-2 mt-5 text-[11px] tracking-[0.12em] text-[var(--dim)] uppercase">
-                Focus: Full-Stack Web / Embedded IoT / ML / Control Systems
+              <p className="animate-in animate-delay-2 mt-6 max-w-[33rem] text-[16px] leading-[1.7] text-[var(--text-secondary)] md:text-[18px]">
+                I build web applications, work with embedded hardware, and
+                explore machine learning and control systems.
               </p>
 
               <div className="animate-in animate-delay-3 mt-8 flex flex-wrap items-center gap-3">
@@ -60,7 +55,7 @@ export default function Home() {
                   <span aria-hidden="true">↗</span>
                 </Link>
                 <Link href="/experience" className="btn-secondary">
-                  <span>About &amp; Experience</span>
+                  <span>Experience</span>
                 </Link>
               </div>
             </div>
@@ -75,8 +70,8 @@ export default function Home() {
                   />
                 </div>
                 <figcaption className="mono mt-2.5 flex items-center justify-between px-1 text-[10.5px] tracking-[0.12em] text-[var(--muted)] uppercase">
-                  <span>Adejo Barnabas · Nigeria</span>
-                  <span className="text-[var(--dim)]">EEE · FUTA</span>
+                  <span>Barnabas Adejo</span>
+                  <span className="text-[var(--dim)]">Nigeria</span>
                 </figcaption>
               </div>
             </figure>
@@ -84,14 +79,14 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Credentials strip */}
+      {/* Highlights strip */}
       <section
-        aria-label="Engineering credentials"
+        aria-label="Recent experience and honours"
         className="border-b border-[var(--line)] bg-[var(--bg-elevated)]"
       >
         <div className="site-container">
           <div className="grid divide-y divide-[var(--line)] md:grid-cols-3 md:divide-x md:divide-y-0">
-            {credentials.map((item) => (
+            {highlights.map((item) => (
               <div
                 key={item.index}
                 className="py-7 md:px-7 md:py-8 md:first:pl-0 md:last:pr-0"
@@ -118,10 +113,10 @@ export default function Home() {
             <div>
               <p className="section-label">
                 <span className="section-label-dot" aria-hidden="true" />
-                Selected Work
+                Work
               </p>
               <h2 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-[var(--text)] md:text-4xl">
-                Projects &amp; technical builds
+                Selected projects
               </h2>
             </div>
 
@@ -129,7 +124,7 @@ export default function Home() {
               href="/work"
               className="mono inline-flex items-center gap-2 text-[11px] tracking-[0.14em] text-[var(--muted)] uppercase transition-colors hover:text-[var(--text)]"
             >
-              <span>Archive ({String(projects.length).padStart(2, "0")})</span>
+              <span>All work ({String(projects.length).padStart(2, "0")})</span>
               <span aria-hidden="true" className="text-[var(--blue)]">
                 ↗
               </span>
@@ -144,46 +139,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Approach / Background summary */}
+      {/* Short About Band */}
       <section className="border-t border-[var(--line)] py-20 md:py-24">
         <div className="site-container">
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
               <p className="section-label">
                 <span className="section-label-dot" aria-hidden="true" />
-                Background
+                About
               </p>
               <h2 className="mt-4 text-3xl font-semibold leading-[1.15] tracking-[-0.03em] text-[var(--text)] md:text-[38px]">
-                Hardware discipline applied to software and machine learning.
+                I like knowing how things actually work.
               </h2>
             </div>
 
             <div className="space-y-5 text-[15px] leading-[1.75] text-[var(--muted)] md:text-[16px]">
               <p>
-                Studying Electrical and Electronics Engineering at the Federal
-                University of Technology, Akure shaped how I think about
-                systems—from physical instrumentation and industrial SCADA
-                checks to feedback loops and numerical modelling.
+                Most of my background is in hardware, instrumentation, and
+                control. Writing software lets me build and test ideas much
+                faster, from client websites to ESP32 setups and Python
+                simulations.
               </p>
               <p>
-                Software lets me test ideas quickly and ship working tools,
-                while machine learning and control engineering bring the math
-                and real-world systems together. Every project here documents
-                something built, tested, and documented honestly.
+                Everything here is work I have built, contributed to, or am
+                actively learning through.
               </p>
               <div className="flex flex-wrap items-center gap-6 pt-2">
                 <Link
                   href="/about"
                   className="mono inline-flex items-center gap-2 text-xs tracking-[0.12em] text-[var(--text)] uppercase transition-colors hover:text-[var(--blue)]"
                 >
-                  <span>Read more about me</span>
+                  <span>More about me</span>
                   <span aria-hidden="true">↗</span>
                 </Link>
                 <Link
                   href="/experience"
                   className="mono inline-flex items-center gap-2 text-xs tracking-[0.12em] text-[var(--muted)] uppercase transition-colors hover:text-[var(--text)]"
                 >
-                  <span>Full experience &amp; skills</span>
+                  <span>Experience &amp; skills</span>
                   <span aria-hidden="true">↗</span>
                 </Link>
               </div>

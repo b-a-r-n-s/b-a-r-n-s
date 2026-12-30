@@ -53,7 +53,7 @@ export default async function ProjectPage({
               <span>All Work</span>
             </Link>
             <span className="mono text-[11px] tracking-[0.14em] text-[var(--dim)] uppercase">
-              Project {project.number} / {String(projects.length).padStart(2, "0")}
+              {project.number} / {String(projects.length).padStart(2, "0")}
             </span>
           </div>
 
@@ -95,7 +95,7 @@ export default async function ProjectPage({
                   className="btn-primary"
                 >
                   <span>
-                    {projectCase?.live ? "Visit Live Project" : "View Repository"}
+                    {projectCase?.live ? "Visit Live Site" : "View Repository"}
                   </span>
                   <span aria-hidden="true">↗</span>
                 </a>
@@ -126,7 +126,7 @@ export default async function ProjectPage({
             <div className="grid gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
               <div>
                 <p className="mono text-[11px] tracking-[0.14em] text-[var(--blue)] uppercase">
-                  Project Context
+                  Overview
                 </p>
                 <h2 className="mt-3 text-2xl font-semibold tracking-[-0.025em] text-[var(--text)] md:text-3xl">
                   {projectCase.role}
@@ -138,7 +138,7 @@ export default async function ProjectPage({
                 {projectCase.note && (
                   <div className="mt-6 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] p-4">
                     <p className="mono text-[10px] tracking-[0.14em] text-[var(--purple-soft)] uppercase">
-                      Attribution Note
+                      Note
                     </p>
                     <p className="mt-2 text-xs leading-6 text-[var(--muted)]">
                       {projectCase.note}
@@ -149,7 +149,7 @@ export default async function ProjectPage({
 
               <div>
                 <p className="mono text-[11px] tracking-[0.14em] text-[var(--muted)] uppercase">
-                  Key Deliverables &amp; Scope
+                  What it covers
                 </p>
                 <ul className="mt-4 divide-y divide-[var(--line)] border-y border-[var(--line)]">
                   {projectCase.points.map((point, idx) => (
@@ -170,7 +170,7 @@ export default async function ProjectPage({
             {projectCase.gallery && projectCase.gallery.length > 0 && (
               <div className="mt-16 border-t border-[var(--line)] pt-14">
                 <p className="mono mb-6 text-[11px] tracking-[0.14em] text-[var(--muted)] uppercase">
-                  Interface Captures
+                  Screenshots
                 </p>
                 <div
                   className={

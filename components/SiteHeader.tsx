@@ -41,12 +41,9 @@ export default function SiteHeader() {
         <div className="site-container flex h-16 items-center justify-between gap-6">
           <Link
             href="/"
-            className="group flex items-baseline gap-3 text-[13px] font-semibold tracking-[0.14em] text-[var(--text)] uppercase"
+            className="text-[13px] font-semibold tracking-[0.14em] text-[var(--text)] uppercase"
           >
-            <span>Barnabas Adejo</span>
-            <span className="mono hidden text-[11px] font-normal tracking-[0.1em] text-[var(--dim)] sm:inline">
-              / EEE · FUTA
-            </span>
+            Barnabas Adejo
           </Link>
 
           <nav
@@ -76,9 +73,6 @@ export default function SiteHeader() {
                 </Link>
               );
             })}
-            <span className="mono ml-2 border-l border-[var(--line)] pl-6 text-[11px] tracking-[0.12em] text-[var(--dim)]">
-              NIGERIA
-            </span>
           </nav>
 
           <button
@@ -114,7 +108,7 @@ export default function SiteHeader() {
             <aside className="drawer-panel">
               <div className="flex items-center justify-between border-b border-[var(--line)] pb-4">
                 <span className="mono text-[11px] tracking-[0.16em] text-[var(--muted)] uppercase">
-                  Navigation
+                  Menu
                 </span>
                 <button
                   type="button"
@@ -162,7 +156,9 @@ export default function SiteHeader() {
                         </span>
                         <span
                           className={`text-xl font-semibold tracking-[-0.02em] ${
-                            active ? "text-[var(--text)]" : "text-[var(--text-secondary)]"
+                            active
+                              ? "text-[var(--text)]"
+                              : "text-[var(--text-secondary)]"
                           }`}
                         >
                           {item.label}
@@ -182,7 +178,7 @@ export default function SiteHeader() {
 
               <div className="border-t border-[var(--line)] pt-5">
                 <p className="mono text-[11px] tracking-[0.12em] text-[var(--muted)]">
-                  BARNABAS ADEJO · NIGERIA
+                  BARNABAS ADEJO
                 </p>
                 <a
                   href="mailto:adejobarnabas0@gmail.com"

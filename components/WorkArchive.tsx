@@ -34,7 +34,7 @@ export default function WorkArchive({ projects }: { projects: Project[] }) {
       <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-y border-[var(--line)] py-4">
         <div
           role="tablist"
-          aria-label="Filter projects by discipline"
+          aria-label="Filter projects by category"
           className="flex flex-wrap items-center gap-2"
         >
           {filters.map((filter) => {
