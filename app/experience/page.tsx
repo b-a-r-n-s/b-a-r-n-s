@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/seo";
+import SensoryCard from "@/components/SensoryCard";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata = pageMetadata(
@@ -230,9 +231,12 @@ export default function Experience() {
 
           <div className="grid gap-5 md:grid-cols-2">
             {skills.map((group) => (
-              <article
+              <SensoryCard
                 key={group.title}
-                className="rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-6"
+                as="article"
+                tilt={1.6}
+                lift={2}
+                className="overflow-hidden p-6"
               >
                 <div className="flex items-center gap-3">
                   <span className="mono text-[11px] text-[var(--blue)]">
@@ -249,7 +253,7 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
-              </article>
+              </SensoryCard>
             ))}
           </div>
         </div>
@@ -275,9 +279,12 @@ export default function Experience() {
 
           <div className="grid gap-4 md:grid-cols-2">
             {credentials.map((item) => (
-              <article
+              <SensoryCard
                 key={item.title}
-                className="flex flex-col justify-between rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-6"
+                as="article"
+                tilt={1.8}
+                lift={2}
+                className="flex flex-col justify-between overflow-hidden p-6"
               >
                 <span className="mono text-[11px] tracking-[0.12em] text-[var(--purple-soft)]">
                   {item.year}
@@ -290,7 +297,7 @@ export default function Experience() {
                     {item.detail}
                   </p>
                 </div>
-              </article>
+              </SensoryCard>
             ))}
           </div>
         </div>

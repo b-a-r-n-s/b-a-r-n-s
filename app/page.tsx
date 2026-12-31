@@ -107,7 +107,7 @@ export default function Home() {
       </section>
 
       {/* Selected Work */}
-      <section id="work" className="py-20 md:py-28">
+      <section id="work" className="scroll-mt-20 py-20 md:py-28">
         <div className="site-container">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--line)] pb-5">
             <div>

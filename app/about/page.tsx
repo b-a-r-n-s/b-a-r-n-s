@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import SensoryCard from "@/components/SensoryCard";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata = pageMetadata(
@@ -140,9 +141,11 @@ export default function About() {
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {focusAreas.map((item) => (
-              <div
+              <SensoryCard
                 key={item.title}
-                className="flex flex-col rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-5"
+                tilt={2.2}
+                lift={2}
+                className="flex flex-col overflow-hidden p-5"
               >
                 <span className="mono text-[11px] text-[var(--blue)]">
                   {item.number}
@@ -153,7 +156,7 @@ export default function About() {
                 <p className="mt-2.5 text-[13px] leading-6 text-[var(--muted)]">
                   {item.summary}
                 </p>
-              </div>
+              </SensoryCard>
             ))}
           </div>
         </div>
