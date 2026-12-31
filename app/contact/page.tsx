@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/seo";
 import CopyEmailButton from "@/components/CopyEmailButton";
+import SensoryCard from "@/components/SensoryCard";
 import SiteFooter from "@/components/SiteFooter";
 
 export const metadata = pageMetadata(
@@ -68,7 +69,11 @@ export default function Contact() {
               </dl>
             </div>
 
-            <div className="overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface)]">
+            <SensoryCard
+              tilt={0}
+              lift={0}
+              className="overflow-hidden"
+            >
               <div className="border-b border-[var(--line)] p-6 sm:p-8">
                 <p className="mono text-[11px] tracking-[0.14em] text-[var(--blue)] uppercase">
                   Email
@@ -128,7 +133,7 @@ export default function Contact() {
                   </a>
                 ))}
               </div>
-            </div>
+            </SensoryCard>
           </div>
         </div>
       </section>

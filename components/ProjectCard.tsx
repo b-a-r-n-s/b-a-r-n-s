@@ -1,5 +1,5 @@
-import Link from "next/link";
 import ProjectVisual from "@/components/ProjectVisual";
+import SensoryCard from "@/components/SensoryCard";
 import { projectCases, type Project } from "@/lib/projects";
 
 type Props = {
@@ -10,9 +10,11 @@ export default function ProjectCard({ project }: Props) {
   const details = projectCases[project.slug];
 
   return (
-    <Link
+    <SensoryCard
       href={`/work/${project.slug}`}
-      className="tech-card group flex flex-col overflow-hidden"
+      tilt={1.6}
+      lift={2}
+      className="group flex flex-col overflow-hidden"
     >
       <div className="border-b border-[var(--line)]">
         <ProjectVisual type={project.slug} variant="card" />
@@ -61,6 +63,6 @@ export default function ProjectCard({ project }: Props) {
           ))}
         </div>
       </div>
-    </Link>
+    </SensoryCard>
   );
 }
